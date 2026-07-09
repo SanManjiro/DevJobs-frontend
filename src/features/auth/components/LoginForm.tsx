@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { authService } from "../services/authService";
 import { useAuthStore } from "../store/authStore";
 import type { LoginPayload } from "../types";
+import { SocialLoginButtons } from "./SocialLoginButtons";
 
 export function LoginForm() {
   const router = useRouter();
@@ -36,11 +37,6 @@ export function LoginForm() {
     }
   };
 
-  const handleSocialLogin = (provider: "google" | "github") => {
-    // Dans une implémentation réelle, on redirigerait vers le endpoint Laravel :
-    // window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/${provider}/redirect`;
-    alert(`Redirection vers ${provider}... (À câbler avec le backend)`);
-  };
 
   return (
     <div className="w-full max-w-[400px]">
@@ -115,31 +111,7 @@ export function LoginForm() {
         </button>
       </form>
 
-      <div className="flex items-center gap-4 my-8">
-        <div className="flex-1 h-[1px] bg-umber"></div>
-        <span className="text-[10px] uppercase tracking-widest text-sage">Ou continuer avec</span>
-        <div className="flex-1 h-[1px] bg-umber"></div>
-      </div>
-
-      {/* Social Login */}
-      <div className="space-y-3 mb-8">
-        <button 
-          onClick={() => handleSocialLogin("google")}
-          type="button" 
-          className="w-full h-12 flex items-center justify-center gap-3 border border-earth rounded-[4px] text-beige hover:bg-umber transition-colors"
-        >
-          <Icon icon="flat-color-icons:google" className="text-xl" />
-          <span className="text-sm font-medium">Google</span>
-        </button>
-        <button 
-          onClick={() => handleSocialLogin("github")}
-          type="button" 
-          className="w-full h-12 flex items-center justify-center gap-3 border border-earth rounded-[4px] text-beige hover:bg-umber transition-colors"
-        >
-          <Icon icon="mdi:github" className="text-xl" />
-          <span className="text-sm font-medium">GitHub</span>
-        </button>
-      </div>
+      <SocialLoginButtons />
 
       <div className="mt-10 pt-8 border-t border-umber text-center">
         <p className="text-sage text-sm font-light">
