@@ -1,0 +1,106 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-grotesk@700,600&f[]=general-sans@300,400,500,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-matte: #181818;
+  --color-beige: #EBDCC4;
+  --color-sage:  #B6A596;
+  --color-coral: #DC9F85;
+  --color-earth: #66473B;
+  --color-umber: #35211A;
+
+  /* Typography */
+  --font-sans:    'General Sans', sans-serif;
+  --font-display: 'Clash Grotesk', sans-serif;
+
+  /* Custom sizes */
+  --text-hero: clamp(3rem, 7vw, 7rem);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-matte);
+    color: var(--color-beige);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background-color: var(--color-coral);
+    color: var(--color-matte);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-umber); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-earth); }
+}
+
+@layer utilities {
+  /* Cinematic layered text effect */
+  .cinematic-text-back {
+    -webkit-text-stroke: 1px var(--color-earth);
+    color: transparent;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    z-index: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+  .cinematic-text-front {
+    color: var(--color-beige);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Typography helpers */
+  .leading-super-tight { line-height: 0.85; }
+  .font-display        { font-family: var(--font-display); }
+
+  /* Job content (rich text area) */
+  .job-content h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-beige);
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-umber);
+  }
+  .job-content p {
+    color: var(--color-sage);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+  }
+  .job-content ul { list-style: none; padding: 0; margin-bottom: 2rem; }
+  .job-content li {
+    color: var(--color-sage);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+    position: relative;
+    font-size: 1.125rem;
+  }
+  .job-content li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-earth);
+    border-radius: 50%;
+  }
+}
