@@ -127,7 +127,7 @@ export function CompanyDashboardPage() {
               <span className="text-sage">REMOTE</span>
             </div>
             <p className="font-light text-sage text-[13px] italic line-clamp-2 mb-6">
-              "Build next-gen web applications with modern React patterns"
+              &quot;Build next-gen web applications with modern React patterns&quot;
             </p>
             <div className="mt-auto">
               <div className="font-normal text-beige text-[13px] mb-4">
@@ -153,7 +153,7 @@ export function CompanyDashboardPage() {
               <span className="text-sage">HYBRID</span>
             </div>
             <p className="font-light text-sage text-[13px] italic line-clamp-2 mb-6">
-              "Lead backend architecture for scalable SaaS platform"
+              &quot;Lead backend architecture for scalable SaaS platform&quot;
             </p>
             <div className="mt-auto">
               <div className="font-normal text-beige text-[13px] mb-4">
@@ -179,7 +179,7 @@ export function CompanyDashboardPage() {
               <span className="text-sage">ON-SITE</span>
             </div>
             <p className="font-light text-sage text-[13px] italic line-clamp-2 mb-6">
-              "Infrastructure automation and cloud optimization"
+              &quot;Infrastructure automation and cloud optimization&quot;
             </p>
             <div className="mt-auto">
               <div className="font-normal text-beige text-[13px] mb-4">

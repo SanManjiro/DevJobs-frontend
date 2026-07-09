@@ -18,9 +18,10 @@ export function ForgotPasswordForm() {
       const response = await authService.forgotPassword({ email });
       setStatus("success");
       setMessage(response.message || "Lien de réinitialisation envoyé !");
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const axiosError = err as { response?: { data?: { message?: string } } };
       setStatus("error");
-      setMessage(err.response?.data?.message || "Erreur lors de l'envoi.");
+      setMessage(axiosError.response?.data?.message || "Erreur lors de l'envoi.");
     }
   };
 

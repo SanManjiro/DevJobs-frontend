@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { JobCard } from "@/features/jobs/components/JobCard";
 
-export function CompanyProfilePage({ id }: { id: string }) {
+export function CompanyProfilePage({ id: _id }: { id: string }) {
   return (
     <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 py-16 md:py-24">
       {/* Header / Banner */}

@@ -28,8 +28,9 @@ export function LoginForm() {
       if (data.user.role === "developer") router.push("/developer");
       else if (data.user.role === "company") router.push("/company");
       else if (data.user.role === "admin") router.push("/admin");
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Identifiants incorrects.");
+    } catch (err: unknown) {
+      const axiosError = err as { response?: { data?: { message?: string } } };
+      setError(axiosError.response?.data?.message || "Identifiants incorrects.");
     } finally {
       setIsLoading(false);
     }

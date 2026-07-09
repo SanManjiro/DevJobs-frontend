@@ -46,8 +46,9 @@ export function RegisterForm() {
       
       if (data.user.role === "developer") router.push("/developer");
       else router.push("/company");
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Une erreur est survenue.");
+    } catch (err: unknown) {
+      const axiosError = err as { response?: { data?: { message?: string } } };
+      setError(axiosError.response?.data?.message || "Une erreur est survenue.");
     } finally {
       setIsLoading(false);
     }

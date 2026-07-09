@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+
 import { Icon } from "@iconify/react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authService } from "../services/authService";
 
@@ -17,15 +17,8 @@ export function ResetPasswordForm() {
     password_confirmation: "",
   });
   
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [message, setMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!token) {
-      setStatus("error");
-      setMessage("Le lien de réinitialisation est invalide ou expiré.");
-    }
-  }, [token]);
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(() => !token ? "error" : "idle");
+  const [message, setMessage] = useState<string | null>(() => !token ? "Le lien de réinitialisation est invalide ou expiré." : null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,9 +36,10 @@ export function ResetPasswordForm() {
       setStatus("success");
       setMessage("Votre mot de passe a été modifié avec succès.");
       setTimeout(() => router.push("/login"), 3000);
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const axiosError = err as { response?: { data?: { message?: string } } };
       setStatus("error");
-      setMessage(err.response?.data?.message || "Erreur lors de la réinitialisation.");
+      setMessage(axiosError.response?.data?.message || "Erreur lors de la réinitialisation.");
     }
   };
 
